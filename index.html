@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced Quantum-Inspired Neuro-Imaging and Brain Scan Analyzer. Classifies clinical strokes and anomalies with high parameter-efficiency.">
+    <title>Quantum-Inspired Brain Scan Diagnostic Analyzer</title>
+    
+    <!-- Premium Stylesheet link -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- App Header Branding & Nav -->
+        <header>
+            <div class="brand-section">
+                <svg class="brand-logo-svg" viewBox="0 0 24 24" width="32" height="32" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 16.5c-1.5 1.26-2.5 3.19-2.5 5.5h20c0-2.31-1-4.24-2.5-5.5"></path>
+                    <path d="M12 2C6.5 2 2 6.5 2 12c0 2.2.72 4.22 1.95 5.86l4.05-4.05c-.62-.97-1-2.12-1-3.81 0-3.31 2.69-6 6-6s6 2.69 6 6c0 1.69-.38 2.84-1 3.81l4.05 4.05c1.23-1.64 1.95-3.66 1.95-5.86 0-5.5-4.5-10-10-10z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <div class="brand-title">
+                    <h1>NEURO-QUANTUM</h1>
+                    <p>QUANTUM-INSPIRED NEUROLOGY ANALYSIS CORE</p>
+                </div>
+            </div>
+            
+            <nav class="nav-controls">
+                <button id="btn-workspace" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                        <rect x="3" y="3" width="7" height="9" rx="1"/>
+                        <rect x="14" y="3" width="7" height="5" rx="1"/>
+                        <rect x="14" y="12" width="7" height="9" rx="1"/>
+                        <rect x="3" y="16" width="7" height="5" rx="1"/>
+                    </svg>
+                    Workspace
+                </button>
+                <button id="btn-report" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                    Medical Report
+                </button>
+                <button id="btn-compare" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    Compare Models
+                </button>
+                <button id="btn-print" class="btn btn-secondary" style="display: none;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                        <polyline points="6 9 6 2 18 2 18 9"/>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                        <rect x="6" y="14" width="12" height="8"/>
+                    </svg>
+                    Print Report
+                </button>
+            </nav>
+        </header>
+        
+        <!-- View 1: Main Dashboard Workspace -->
+        <main class="workspace-grid">
+            
+            <!-- Left Side: Scanner & Selectors -->
+            <section class="workspace-main">
+                
+                <!-- Active Scan Viewport -->
+                <div class="panel" style="padding: 1rem; display: flex; flex-direction: column; flex-grow: 1;">
+                    <div class="panel-header" style="margin-bottom: 0.75rem;">
+                        <h2>Scan Workspace</h2>
+                        <span id="scan-status-badge" style="font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; color: var(--quantum-neon);">[ SYSTEM READ-ACTIVE ]</span>
+                    </div>
+                    
+                    <div id="viewport" class="scanner-viewport">
+                        <!-- Laser Overlay -->
+                        <div class="laser-scanner-line"></div>
+                        
+                        <!-- Upload prompt overlay -->
+                        <div id="upload-prompt" class="upload-prompt">
+                            <svg class="upload-icon-svg" viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p>Drag and drop clinical MRI/CT scan image or <strong onclick="document.getElementById('file-input').click()">Browse Files</strong></p>
+                            <input type="file" id="file-input" class="file-input" accept="image/*">
+                        </div>
+                        
+                        <!-- Main Interactive Canvas -->
+                        <div class="scan-canvas-wrapper">
+                            <canvas id="scan-canvas" style="display: none;"></canvas>
+                            <!-- Lesion Target Tracker Overlay -->
+                            <div class="lesion-highlight-marker"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sample scan select cards -->
+                <div class="panel sample-scans-panel">
+                    <h3>Available Reference Dataset</h3>
+                    <div class="sample-grid">
+                        <div class="sample-card" data-type="normal">
+                            <img src="images/normal.png" alt="Healthy Brain Scan">
+                            <span>Normal Brain</span>
+                        </div>
+                        <div class="sample-card" data-type="ischemic">
+                            <img src="images/ischemic.png" alt="Ischemic Stroke Scan">
+                            <span>Ischemic Stroke</span>
+                        </div>
+                        <div class="sample-card" data-type="hemorrhagic">
+                            <img src="images/hemorrhagic.png" alt="Hemorrhagic Stroke Scan">
+                            <span>Hemorrhagic Stroke</span>
+                        </div>
+                        <div class="sample-card" data-type="tumor">
+                            <img src="images/tumor.png" alt="Brain Tumor Scan">
+                            <span>Brain Tumor</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Right Side: Diagnostics & QFE States -->
+            <aside class="workspace-sidebar">
+                
+                <!-- Diagnostic Summary Panel -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Focal Diagnosis</h2>
+                    </div>
+                    <div class="diagnostic-summary-box">
+                        <div class="summary-row">
+                            <span class="label">Classification</span>
+                            <span class="value" id="val-classification">Waiting for Scan</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label">Confidence</span>
+                            <span class="value" id="val-confidence">0.0%</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label">Primary Location</span>
+                            <span class="value" id="val-lobe">N/A</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label">Severity Index</span>
+                            <span class="value" id="val-severity">
+                                <span class="status-badge-inline badge-normal" style="background: rgba(255,255,255,0.05); color: var(--text-muted);">Waiting</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- QFE Qubit State expectations panel -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Quantum Feature Map</h2>
+                    </div>
+                    <div class="quantum-state-bars">
+                        <div class="qubit-bar-item">
+                            <div class="qubit-header">
+                                <span>Qubit 0 &langle;Z<sub>0</sub>&rangle; (Frontal)</span>
+                                <span id="q0-val" style="font-family: 'JetBrains Mono', monospace;">0.0000</span>
+                            </div>
+                            <div class="qubit-progress-track">
+                                <div id="q0-fill" class="qubit-progress-fill pos" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="qubit-bar-item">
+                            <div class="qubit-header">
+                                <span>Qubit 1 &langle;Z<sub>1</sub>&rangle; (Parietal)</span>
+                                <span id="q1-val" style="font-family: 'JetBrains Mono', monospace;">0.0000</span>
+                            </div>
+                            <div class="qubit-progress-track">
+                                <div id="q1-fill" class="qubit-progress-fill pos" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="qubit-bar-item">
+                            <div class="qubit-header">
+                                <span>Qubit 2 &langle;Z<sub>2</sub>&rangle; (Occipital)</span>
+                                <span id="q2-val" style="font-family: 'JetBrains Mono', monospace;">0.0000</span>
+                            </div>
+                            <div class="qubit-progress-track">
+                                <div id="q2-fill" class="qubit-progress-fill pos" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="qubit-bar-item">
+                            <div class="qubit-header">
+                                <span>Qubit 3 &langle;Z<sub>3</sub>&rangle; (Temporal)</span>
+                                <span id="q3-val" style="font-family: 'JetBrains Mono', monospace;">0.0000</span>
+                            </div>
+                            <div class="qubit-progress-track">
+                                <div id="q3-fill" class="qubit-progress-fill pos" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Command shell console panel -->
+                <div class="panel terminal-panel">
+                    <div class="panel-header">
+                        <h2 style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">Command Shell Drawer</h2>
+                    </div>
+                    <div class="terminal-history" id="terminal-history">
+                        <!-- CLI statements injected dynamically -->
+                    </div>
+                    <div class="terminal-input-wrapper">
+                        <span class="terminal-prompt">></span>
+                        <input type="text" id="terminal-textbox" placeholder="Type /compare, /report, or /help..." autocomplete="off">
+                    </div>
+                </div>
+            </aside>
+            
+        </main>
+        
+        <!-- View 2: Detailed Clinical Medical Report full page overlay -->
+        <div id="report-view-panel" class="full-viewport-view">
+            <!-- Medical Report HTML injected dynamically by report.js -->
+        </div>
+        <!-- View 3: Model Metrics Comparison dashboard overlay -->
+        <div id="comparison-view-panel" class="full-viewport-view">
+            <!-- Metrics graphs injected dynamically by comparison.js -->
+        </div>
+    </div>
+    <!-- Script imports -->
+    <script src="quantum.js"></script>
+    <script src="report.js"></script>
+    <script src="comparison.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
